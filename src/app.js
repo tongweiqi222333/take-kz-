@@ -16,9 +16,7 @@ app.use(bodyParser.json());
 
 const employees = require('./routes/employees');
 
-// 设置视图引擎和视图目录
-app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views')); // 设置视图目录为 src/views
+
 
 app.use('/api/employees', employees);
 app.use(notFound);

@@ -28,23 +28,7 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-/* 渲染员工页面（使用 EJS 模板引擎） */
-router.get('/view', async (req, res, next) => {
-  try {
-    // 从数据库中获取所有员工数据
-    const allEmployees = await employees.find({});
-    
-    // 渲染 EJS 模板，将数据传递给视图
-    res.render('employees', { 
-      employees: allEmployees,           // 员工数据数组
-      title: '员工列表',                  // 页面标题
-      currentYear: new Date().getFullYear() // 当前年份（可用于版权信息）
-    });
-  } catch (error) {
-    // 将错误传递给错误处理中间件
-    next(error);
-  }
-});
+
 
 
 /* 获取指定 ID 的员工 */
